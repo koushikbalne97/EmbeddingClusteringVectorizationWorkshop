@@ -1,98 +1,98 @@
-# Embeddings, Clustering & Vectorization Workshop
+# Lab 3: Embeddings, Clustering & Vectorization Workshop
 
-## Project overview
+## Overview
 
-This project is a Jupyter notebook workshop on word tokenization, Word2Vec embeddings, word similarity, Brown Corpus co-occurrence patterns, hierarchical clustering, and pretrained GloVe vectors.
+This Python 3.12.10/Jupyter assignment demonstrates a text preprocessing pipeline, CBOW and Skip-gram Word2Vec, three Brown Corpus clustering experiments, count-based GloVe training, and an optional pretrained Stanford GloVe comparison. The submission notebook includes successful execution outputs and three dendrograms.
+
+The NLTK Brown Corpus is the relevant multi-genre English corpus used for the full-corpus Word2Vec and count-based GloVe experiments. The original short paragraph remains as a small tokenizer and Word2Vec demonstration.
+
+## Team members
+
+- Team member 1: **[NEEDS STUDENT INPUT: full name and student ID]**
+- Team member 2: **[NEEDS STUDENT INPUT: full name and student ID]**
+
+The professor specifies teams of two. Replace these placeholders with the actual team members' names and IDs before submission. No names or IDs have been invented.
+
+## Dataset
+
+The Brown Corpus is a collection of American English texts spanning multiple genres. This project loads it through NLTK's `brown` corpus reader. See the [NLTK Brown Corpus documentation](https://www.nltk.org/book/ch02.html) and the [NLTK Brown data package](https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/brown.zip).
+
+**License and use:** NLTK's Brown package metadata lists the corpus as usable for non-commercial purposes. This is not a public-domain or unrestricted open-source license; consult the original corpus terms for use beyond this educational, non-commercial assignment. See [NLTK's package index](https://github.com/nltk/nltk_data/blob/gh-pages/index.xml) and [dataset license summary](https://github.com/nltk/nltk_data/blob/gh-pages/DATASET-LICENSES.md). Downloaded corpus files are stored locally under `nltk_data/` and excluded from Git.
 
 ## Learning objectives
 
-- Tokenize and normalize text for a simple NLP workflow.
-- Train Word2Vec models using CBOW and Skip-gram, retrieve word vectors, and inspect similar words.
-- Build a word vocabulary and co-occurrence matrix from a Brown Corpus subset.
-- Apply hierarchical clustering and interpret a dendrogram.
-- Load pretrained GloVe vectors and compare count-based and predictive embedding approaches.
-- Explain implementation choices and limitations in notebook Markdown.
+- Collect and normalize text, tokenize it, and inspect how preprocessing changes vocabulary.
+- Train CBOW and Skip-gram and compare cosine-neighbor results.
+- Construct positional-window co-occurrence matrices.
+- Apply Ward hierarchical clustering with Euclidean distance.
+- Train count-based GloVe with the weighted least-squares objective.
+- Distinguish locally trained vectors from pretrained Stanford vectors.
 
-## Technologies
+## Project files
 
-- Python 3.12.10
-- Jupyter Notebook through the VS Code Jupyter extension
-- NLTK, Gensim, NumPy, SciPy, Matplotlib, and IPython kernel support
+- `EmbeddingClusteringVectorizationWorkshop.ipynb` - completed submission notebook with saved outputs.
+- `EmbeddingClusteringVectorizationWorkshop_Fall2025.ipynb` - original professor-provided reference; preserved with pre-existing workspace modifications.
+- `README.md` - project, dataset, setup, and team information.
+- `FINAL_AUDIT.md` - comparison against the professor checklist.
+- `requirements.txt` - pinned Python dependencies.
+- `saveModelSkipGram.bin` - saved full-Brown Skip-gram model.
+- `figures/brown_corpus_dendrogram.png` - clustering Experiment A, all original tokens.
+- `figures/brown_corpus_first50_top25_dendrogram.png` - clustering Experiment B, top 25 alphabetic words.
+- `figures/brown_corpus_full_top40_dendrogram.png` - clustering Experiment C, full usable corpus/top 40.
 
-Dependency versions recorded from the existing `.venv` are listed in [`requirements.txt`](requirements.txt). They have not been installed or changed as part of this review.
+## Setup and execution (PowerShell)
 
-## Data and sources
-
-- **Word2Vec example:** one short NLP paragraph is embedded directly in the notebook and tokenized in lowercase.
-- **Brown Corpus:** the notebook loads the first 50 sentences through NLTK's `brown` corpus reader. The corpus is a separate clustering example, not the training text for the Word2Vec models.
-- **GloVe:** the notebook expects the pretrained 50-dimensional file at `glove.6B.50d/glove.6B.50d.txt`. The professor's notebook points to [Stanford's GloVe 6B archive](http://nlp.stanford.edu/data/glove.6B.zip). The expected local file is not present in this project folder. No dataset license is asserted here because one is not specified in the project instructions reviewed.
-
-## Team
-
-Team member names need confirmation before submission. The assignment instructions say teams of two, while the supplied names contain three people, so the names are not listed here.
-
-## Project structure
-
-```text
-.
-├── EmbeddingClusteringVectorizationWorkshop_Fall2025.ipynb
-├── README.md
-├── requirements.txt
-├── saveModelSkipGram.bin        # existing saved Skip-gram model
-├── .gitignore
-├── .venv/                       # local Python environment; ignored by Git
-├── nltk_data/                   # local downloaded NLTK resources; ignored by Git
-└── glove.6B.50d/                # external pretrained data; not present and ignored by Git
-```
-
-The professor's submission checklist names the notebook `EmbeddingClusteringVectorizationWorkshop.ipynb`; the current file has a `_Fall2025` suffix. Confirm the required submitted filename before submission.
-
-## Setup
-
-Use Python 3.12.10 and the project virtual environment. In PowerShell, create and activate it if needed, then install the listed dependencies:
+Use Python 3.12.10 from the project root:
 
 ```powershell
-py -3.12 -m venv .venv
+python --version
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 ```
 
-In VS Code, open the notebook and select the `.venv (Python 3.12.10)` kernel. The assignment's NLTK resources can be downloaded into the project-local `nltk_data` folder with:
+Open the project in VS Code, select the `.venv` Python 3.12.10 kernel, and choose **Restart Kernel and Run All Cells**. The setup cell checks the project-local `nltk_data` folder and downloads Brown only if it is missing; initial setup requires network access.
 
-```powershell
-python -m nltk.downloader -d nltk_data punkt punkt_tab brown
-```
+## Implementations
 
-Cell 6 also attempts to download `punkt` and `punkt_tab` with `force=True`. Its saved output includes an access-denied warning for the `punkt_tab` temporary file, so check the downloads complete before relying on a fresh run.
+### Document collection, tokenization, and normalization
 
-For the pretrained GloVe section, obtain the Stanford archive linked above, extract it, and place `glove.6B.50d.txt` in `glove.6B.50d/`. This large external data is excluded from Git; do not commit a duplicate copy.
+The short sample paragraph is treated as a one-document collection. A lowercase alphabetic regular-expression tokenizer splits it into tokens and removes punctuation. Full-corpus Word2Vec and GloVe use lowercased alphabetic Brown tokens with sentence boundaries retained. Clustering Experiment A intentionally keeps punctuation because the original professor exercise includes every token. These preprocessing choices change vocabulary and positional context counts.
 
-## Run the notebook
+### Word2Vec
 
-Open `EmbeddingClusteringVectorizationWorkshop_Fall2025.ipynb` in VS Code, select the `.venv (Python 3.12.10)` kernel, and execute the cells in order. The Brown Corpus must be available to NLTK, and the GloVe file must be in the expected path before running the GloVe loading cell. The notebook has not been rerun as part of this review.
+The short paragraph runs both CBOW and Skip-gram with 100 dimensions, window 5, minimum count 1, and a fixed seed. This demonstrates the predictive workflow but is too small for strong semantic conclusions. As additional knowledge-corpus work, both architectures train separately on the full Brown Corpus with matched settings: 100 dimensions, window 5, minimum count 5, 10 epochs, seed 42, and one worker. The notebook prints vectors and cosine-ranked neighbors and saves the full-Brown Skip-gram model.
 
-## Key implementation details
+### Brown Corpus clustering
 
-- CBOW is trained with Gensim `Word2Vec` using the default `sg=0`; Skip-gram uses `sg=1`. Both use 100-dimensional vectors, window 5, `min_count=1`, and 4 workers.
-- The notebook retrieves the vector for `natural` and calls Gensim's `most_similar`, which ranks vectors by cosine similarity.
-- Brown Corpus processing uses a window size of 2 to build a vocabulary-indexed co-occurrence matrix. SciPy Ward linkage then clusters the matrix rows (word context profiles), and Matplotlib displays a dendrogram. This is hierarchical clustering over Brown Corpus co-occurrence profiles, not the Brown clustering algorithm described in some surrounding Markdown.
-- The GloVe code loads existing 50-dimensional pretrained vectors for words in the notebook token list into an embedding matrix. It does not train a GloVe model from the notebook corpus.
-- The Skip-gram cell reads the variable `word`, which is set to `"natural"` in the earlier CBOW vector retrieval cell. Execute that defining cell before the Skip-gram cell in a fresh or restarted kernel.
+All three experiments use a positional context window of 2 and SciPy Ward linkage using Euclidean distance between word context-count rows. They are standard hierarchical clustering, not the original Brown clustering algorithm.
 
-## Talking points
+| Experiment | Corpus and preprocessing | Vocabulary | Matrix | Figure |
+|---|---|---|---|---|
+| A - Original exercise | First 50 sentences; lowercase all tokens; retain punctuation | All unique tokens, sorted; 478 in the installed corpus | 478 x 478 | `figures/brown_corpus_dendrogram.png` |
+| B - Additional experiment | Same first 50 sentences; top frequent alphabetic words with alphabetical tie-breaking | 25 words | 25 x 25 | `figures/brown_corpus_first50_top25_dendrogram.png` |
+| C - Expanded experiment | Full usable Brown Corpus; lowercase alphabetic tokens; sentences with at least two tokens | 40 frequent words with alphabetical tie-breaking | 40 x 40 | `figures/brown_corpus_full_top40_dendrogram.png` |
 
-- **CBOW and Skip-gram:** CBOW predicts a target word from its context; Skip-gram predicts context words from a target word. The notebook selects Skip-gram with `sg=1`.
-- **Embeddings and dimensions:** each Word2Vec word is represented by 100 learned values; the loaded GloVe vectors have 50 values.
-- **Cosine similarity:** `most_similar` compares embedding directions and returns the nearest words by cosine similarity.
-- **Brown Corpus vocabulary:** the vocabulary is the sorted set of unique lowercased words found in the first 50 Brown sentences.
-- **Co-occurrence matrix:** each matrix cell counts word pairs within a two-token window, excluding the word's own position.
-- **Hierarchical clustering and dendrogram:** Ward linkage merges similar context-profile rows; the dendrogram shows the merge hierarchy and distances. This implementation is not Brown's original clustering algorithm.
-- **GloVe and Word2Vec:** GloVe learns from global co-occurrence statistics; Word2Vec learns by predicting local context. This notebook loads pretrained GloVe vectors, while its Word2Vec examples train on the short sample paragraph, so the comparison is illustrative rather than a controlled evaluation on identical corpora.
+For each center token, the matrix counts in-vocabulary tokens up to two positions away in the same sentence, symmetrically. Repeated words can contribute to the diagonal. Dense matrices scale as V x V, and hierarchical clustering computes pairwise distances among the V row profiles. Experiment A's complete vocabulary has 478 items in this installed corpus; the notebook derives the count instead of forcing it and reports a mismatch if the local Brown data differs. Its tree is dense, while B is a readable reduced-vocabulary view. Counts are frequency-sensitive and the trees are exploratory.
+
+### Count-based GloVe
+
+The notebook builds a weighted positional co-occurrence matrix from full Brown sentences, capped at 400 words. It trains target vectors, context vectors, and biases with seeded NumPy SGD and AdaGrad using the weighted least-squares objective over positive co-occurrence entries:
+
+$$
+J = \sum_{i,j} f(X_{ij})\left[\mathbf{w}_i^\top\widetilde{\mathbf{w}}_j + b_i + \widetilde{b}_j - \log(X_{ij})\right]^2
+$$
+
+where `f(x)=min((x/x_max)^alpha,1)`. The final local embedding is target plus context vectors. The notebook reports training loss and demonstrates cosine neighbors; lower training loss alone does not establish semantic generalization.
+
+### Optional pretrained Stanford GloVe
+
+The optional loader checks for `glove.6B.50d/glove.6B.50d.txt`, validates 50-dimensional vectors, uses deterministic vocabulary ordering, and reports coverage/OOV words. If the file is missing, the notebook reports the relative path without failing. Stanford vectors are pretrained external data and do not replace the locally trained count-based model. The file was absent during validation; actual pretrained loading and coverage remain unverified.
 
 ## Expected outputs
 
-When the required resources are available and cells run successfully, the notebook displays 100-dimensional CBOW and Skip-gram vectors for `natural`, lists of similar words for each model, a Brown Corpus dendrogram, and a 50-dimensional GloVe embedding row. Similar-word rankings and vector values can vary with model training and environment; this README does not claim a fresh execution result.
+Running all cells prints short-sample and full-Brown Word2Vec results, matrix checks for Experiments A/B/C, GloVe loss/vector dimensions/neighbors, and optional pretrained-file status. It saves the model and all three PNGs listed above; the notebook embeds the three dendrogram images in its outputs.
 
-## Submission notes
+## GitHub submission requirements
 
-The assignment asks for a public GitHub repository named `EmbeddingClusteringVectorizationWorkshop`, a README, notebook Markdown with meaningful talking points, and submission of the repository URL. This local folder currently has no Git repository or remote configured. Confirm the team size/names and notebook filename, supply the missing GloVe file if the GloVe cell is required for review, and initialize/configure Git before pushing. No repository was created and nothing was pushed.
+The professor's checklist requires a **public** repository named exactly `EmbeddingClusteringVectorizationWorkshop`, with the submission notebook and README, plus team identification. The configured remote currently points to `koushikbalne97/EmbeddingClusteringVectorizationWorkshop_Fall2025`, which does not match the required repository name. Repository visibility was not verified. The repository/remote should be corrected only after review and approval; no GitHub settings were changed here.
