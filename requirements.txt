@@ -3,4 +3,5 @@ gensim==4.4.0
 numpy==2.5.5
 scipy==1.18.1
 matplotlib==3.11.2
+ipython==9.19.1
 ipykernel==7.4.0

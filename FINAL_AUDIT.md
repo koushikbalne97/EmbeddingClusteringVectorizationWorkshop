@@ -1,66 +1,79 @@
-# Lab 3 Final Audit
+# Lab 3 Final Review and Assignment Audit
 
-## Source of requirements
+## Sources and submission context
 
-The uploaded professor-provided notebook `EmbeddingClusteringVectorizationWorkshop_Fall2025(1).ipynb` was reviewed, including the final workshop instructions and submission checklist. Those final Markdown cells are authoritative for the professor requirements below. The Fall 2025 reference notebook's pre-existing workspace modifications were preserved; it was not modified in this review.
+The uploaded professor-provided notebook `EmbeddingClusteringVectorizationWorkshop_Fall2025(1).ipynb`, including its final workshop instructions and submission checklist, is the authoritative source for professor requirements. The Fall 2025 reference notebook has pre-existing workspace modifications; it was not modified during this review.
 
-The checklist refers to a "knowledge corpus" but does not name a particular dataset. The submission uses the NLTK Brown Corpus for full-corpus Word2Vec and count-based GloVe.
+The professor approved this as an individual submission, as confirmed by the student. The source notebook contains a default teams-of-two instruction; the professor-approved individual arrangement resolves that requirement for this submission.
 
-## A. Professor's required workshop and submission components
+The professor uses the phrase "knowledge corpus" but does not name a specific dataset. The submission selects the NLTK Brown Corpus for full-corpus Word2Vec and locally trained count-based GloVe.
 
-The professor requires a document collection, tokenizer, normalization pipeline, Word2Vec predictive model and count-based GloVe model using a knowledge corpus, Markdown explanations for major steps, a Word2Vec-versus-GloVe comparison table, a README documenting dataset and team information, and a public GitHub repository with the exact required name.
+## A. Professor-required workshop and submission components
 
-### Requirement verification
-
-| Requirement | Where it appears in the submission | Verification evidence | Status |
+| Professor requirement | Location in submission | Verification evidence | Status |
 |---|---|---|---|
-| Document collection | Notebook cell 4: short paragraph collected as `sample_text`; full Brown sentences loaded in cell 2 | Both sample and corpus paths are present; saved model outputs show successful runs | PASS |
-| Tokenizer | Notebook cell 4: `re.findall(r"[a-z]+", sample_text.lower())` | Code tokenizes the sample paragraph into alphabetic tokens | PASS |
-| Normalization pipeline | Notebook cells 1, 2, and 4 | Markdown describes lowercase normalization and corpus-specific punctuation handling; code lowercases Brown tokens and the sample | PASS |
-| Word2Vec predictive model using the knowledge corpus | Notebook section 2, cell 4: CBOW and Skip-gram on full Brown Corpus; short paragraph retained as a demonstration | Saved output shows both full-Brown models with 100-dimensional vectors and similar-word results | PASS |
-| Count-based GloVe using the knowledge corpus | Notebook section 4, cell 13 | Brown co-occurrence counts train target/context vectors and biases; saved output shows 400 x 50 vectors and weighted loss falling from 0.4843 to 0.0448 | PASS |
-| Markdown explanations and coding talking points | Notebook sections 1-6 | Covers tokenization/normalization choices, CBOW versus Skip-gram, co-occurrence windows, vocabulary and pairwise complexity, Ward versus Brown clustering, GloVe objective/training, pretrained vectors, and experiment limitations | PASS |
-| Word2Vec versus GloVe comparison table in corpus context | Notebook section 6 | Table compares training signal, Brown data, vector dimensions, similarity output, and interpretation limits | PASS |
-| README dataset description | `README.md`, Dataset section | Describes the NLTK Brown Corpus as multi-genre American English text | PASS |
-| README dataset link and license information | `README.md`, Dataset section | Links to [NLTK Brown Corpus documentation](https://www.nltk.org/book/ch02.html), the [Brown package](https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/brown.zip), and [NLTK package license metadata](https://github.com/nltk/nltk_data/blob/gh-pages/index.xml); records non-commercial use terms | PASS |
-| README team member names | `README.md`, Team members section | Two clearly marked name/student-ID placeholders remain | NEEDS STUDENT INFORMATION |
-| Public GitHub repository named exactly `EmbeddingClusteringVectorizationWorkshop` | Professor final checklist; configured `origin` remote | Existing repository name is `EmbeddingClusteringVectorizationWorkshop_Fall2025`; public visibility could not be independently verified | NOT VERIFIED |
-| Submission notebook and README | Workspace root | `EmbeddingClusteringVectorizationWorkshop.ipynb` and `README.md` are present | PASS |
+| Document collection | Notebook cell 4 (`sample_text`) and cell 2 (Brown sentence collection) | Sample paragraph is used as a document; Brown Corpus is loaded for full-corpus experiments | PASS |
+| Tokenizer | Notebook cell 4 | `re.findall(r"[a-z]+", sample_text.lower())` tokenizes the paragraph into lowercase alphabetic tokens | PASS |
+| Normalization pipeline | Notebook cells 1, 2, and 4 | Code lowercases text; documentation explains alpha filtering and punctuation choices, including the original clustering exception | PASS |
+| Predictive Word2Vec model using the knowledge corpus | Notebook section 2, cell 4 | Full-Brown CBOW and Skip-gram outputs show 100-dimensional vectors and cosine-ranked neighbors; short paragraph demo is retained | PASS |
+| Count-based GloVe model using the knowledge corpus | Notebook section 4, cell 13 | Brown co-occurrence counts train target/context vectors and biases; saved run produced 400 x 50 vectors and weighted loss fell from 0.4843 to 0.0448 | PASS |
+| Markdown explanations for major steps | Notebook sections 1-6 | Explains preprocessing, CBOW/Skip-gram objectives, co-occurrences and windows, clustering scope/complexity, Ward versus Brown clustering, GloVe objective, pretrained distinction, and limitations | PASS |
+| Word2Vec versus GloVe comparison table | Notebook section 6 | Table compares training signal, Brown data, learned vectors, similarity outputs, and interpretation limits | PASS |
+| README dataset description | `README.md`, Dataset section | Describes the Brown Corpus and its multi-genre American English texts | PASS |
+| README dataset link and license information | `README.md`, Dataset section | Links to NLTK corpus docs/package and package license metadata; describes the listed non-commercial terms | PASS |
+| Team identification | Professor workshop directions; README submission-format section | Professor approved individual submission; team-member placeholders are not applicable | NOT APPLICABLE – Individual Submission Approved by Professor |
+| Required GitHub repository name | Required name: `EmbeddingClusteringVectorizationWorkshop`; configured `origin` remote | Remote URL is `https://github.com/koushikbalne97/EmbeddingClusteringVectorizationWorkshop.git`, matching the required name | PASS |
+| Public GitHub repository | Professor checklist requires a public repository | Remote is configured, but public visibility was not independently verified | NOT VERIFIED |
+| Submission notebook and README present | Project root | `EmbeddingClusteringVectorizationWorkshop.ipynb` and `README.md` are present | PASS |
 
-**GitHub action remaining:** the required repository name differs from the configured remote. Confirm the destination and obtain approval before creating/renaming a repository or changing the remote. Public visibility is not verified. No GitHub settings were changed.
+### Student information and GitHub actions still required
 
-**Team action remaining:** provide the actual two team members' full names and student IDs, then replace the README placeholders. No personal information was invented.
+- The current remote is `https://github.com/koushikbalne97/EmbeddingClusteringVectorizationWorkshop.git`, matching the required repository name. Public visibility has not been independently verified. Verify visibility before submission. No remote changes are recommended by this audit.
 
-## B. Additional work included in the submission
+## B. Additional work in the submission
 
-These experiments and checks are preserved additions; they are not listed as required components in the professor's final submission checklist.
+These experiments are useful additions and are not presented as separate mandatory professor checklist items.
 
-- **Original 478-token clustering reproduction:** first 50 Brown sentences; lowercase all tokens and retain punctuation; sorted vocabulary of all unique tokens; window 2; matrix 478 x 478; SciPy Ward linkage with Euclidean distance.
-- **First-50/top-25 clustering experiment:** same first 50 sentences; top 25 alphabetically tie-broken frequent alphabetic tokens; matrix 25 x 25.
-- **Full-corpus/top-40 clustering experiment:** full usable Brown Corpus; top 40 frequent words; matrix 40 x 40.
-- **Three dendrograms:** `figures/brown_corpus_dendrogram.png`, `figures/brown_corpus_first50_top25_dendrogram.png`, and `figures/brown_corpus_full_top40_dendrogram.png`.
-- **Short-paragraph Word2Vec demonstration:** CBOW and Skip-gram retained as a small pipeline example.
+- **Original clustering reproduction:** first 50 Brown sentences, lowercase every token including punctuation, sorted all-unique vocabulary; 478 tokens and a 478 x 478 matrix; window 2; Ward/Euclidean linkage.
+- **Top-25 clustering experiment:** first 50 sentences, top 25 frequent alphabetic words with alphabetical tie-breaking; 25 x 25 matrix.
+- **Expanded clustering experiment:** full usable Brown Corpus, top 40 words; 40 x 40 matrix.
+- **Dendrograms:** `figures/brown_corpus_dendrogram.png`, `figures/brown_corpus_first50_top25_dendrogram.png`, and `figures/brown_corpus_full_top40_dendrogram.png`.
+- **Short-paragraph Word2Vec demonstration:** CBOW and Skip-gram on the original example paragraph.
 - **Additional full-Brown Word2Vec experiment:** separate CBOW and Skip-gram models trained on Brown Corpus.
-- **Validation and reproducibility checks:** sorted vocabulary construction, matrix symmetry and dimensions, positional-window boundary checks, reference-loop comparison for Experiment A, Ward linkage dimensions, fixed random seeds where practical, and saved notebook outputs.
+- **Validation and reproducibility:** sorted vocabularies, matrix shape/symmetry and window-boundary checks, direct reference-loop comparison for the original clustering matrix, Ward linkage dimensions/labels, fixed seeds where practical, and saved notebook outputs.
 
-### Technical verification evidence
+## Technical and workspace review
 
 | Check | Evidence | Status |
 |---|---|---|
-| Experiment A vocabulary and matrix | 478 unique lowercased tokens including punctuation; 478 x 478 matrix; symmetric counts; direct reference-loop assertion passes | PASS |
-| Experiment B matrix | 25 x 25; symmetric co-occurrence counts; window 2 | PASS |
-| Experiment C matrix | 40 x 40; symmetric co-occurrence counts; window 2 | PASS |
-| Word2Vec models and similarities | Short-sample and full-Brown CBOW/Skip-gram each produced 100-dimensional vectors and cosine neighbors | PASS |
-| Count-based GloVe vectors and loss | 400 x 50 vectors; weighted loss decreased from 0.4843 to 0.0448; cosine neighbors printed | PASS |
-| Notebook outputs | All 8 code cells have execution counts 1-8; no error outputs; three dendrogram images are embedded | PASS |
-| Figure files | All three dendrogram PNGs exist in `figures/` | PASS |
-| Optional pretrained Stanford GloVe | Missing-file path is handled without interrupting execution; the Stanford vector file is absent | NOT VERIFIED for actual pretrained loading; only the missing-file path is verified |
+| Notebook structure and IDs | 19 cells; all have unique IDs | PASS |
+| Notebook code execution | 8 code cells have execution counts 1-8; saved outputs contain no errors | PASS |
+| Embedded figures and artifacts | Three PNG images are embedded and the corresponding files exist; Skip-gram model exists | PASS |
+| CBOW and Skip-gram | Saved outputs show both sample and full-Brown models produce vectors and similar-word results | PASS |
+| Count-based GloVe | Saved outputs show `(400, 50)` vectors, decreasing objective loss, and neighbors | PASS |
+| Optional pretrained GloVe | Missing-file path reports a relative path and continues | PASS for missing-file handling only; actual pretrained vector loading is NOT VERIFIED |
+| Dependencies | `requirements.txt` packages match the installed Python 3.12.10 `.venv`; required libraries are present | PASS |
+| Portable paths | Optional pretrained-file lookup is rooted at `PROJECT_DIR`; saved missing-file output uses a relative path | PASS |
+| Figures | Three experiment figures are saved under project-relative `figures/` | PASS |
+| AI/tool artifact search | No ChatGPT/OpenAI/GPT/Copilot/Codex or internal conversation text was found in submission/docs; the sample's Artificial Intelligence reference is legitimate course content | PASS |
+| Git safety | Branch is `main`; configured remote name matches required name; no files staged/committed/pushed in this review | PASS |
+
+The README setup instructions use the project's Python 3.12.10 environment and `requirements.txt`. A new clean environment installation was not performed. Saved notebook outputs show no Matplotlib warnings. The Stanford vector file is absent, so pretrained vector parsing and coverage remain untested.
+
+## Individual-submission approval
+
+The student confirmed that the professor approved an individual submission. Team identification is therefore marked not applicable for this approved submission.
+
+## AI-related content and attribution
+
+The professor's final checklist does not include an AI-use disclosure requirement. No tool-related or internal conversation text appears as content in the submitted notebook or README. The search terms ChatGPT, OpenAI, GPT, Copilot, and Codex are mentioned here only to document the review scope. The sample's Artificial Intelligence reference is legitimate technical content. No authorship claim has been added. Dataset source and license links are documented in `README.md`.
 
 ## Remaining limitations
 
-- The phrase "knowledge corpus" is not tied to a named dataset in the professor checklist; Brown Corpus is the corpus selected for the full-corpus model implementations.
-- Actual Stanford pretrained GloVe parsing and coverage are untested because the vector file is not present. The submission does not claim those vectors were loaded.
-- The short-paragraph Word2Vec example is only a pipeline demonstration; it is too small for strong semantic conclusions.
-- The 478-leaf original clustering plot is dense. The top-25 experiment is included as a readable companion, not as a replacement for the original exercise.
-- Repository visibility and the required exact repository name remain unresolved; actual team names and IDs are also outstanding.
-- No files were staged, committed, pushed, or changed on GitHub during this review.
+- Public visibility of the correctly named GitHub repository remains unverified.
+- The specific intended "knowledge corpus" is not named in the professor checklist; Brown Corpus is the selected corpus for the full-corpus model work.
+- Actual pretrained Stanford GloVe loading is untested because the file is absent.
+- The short paragraph is a pipeline demonstration, not enough data for strong semantic claims; compact Brown/GloVe runs are educational demonstrations.
+- The original 478-token dendrogram is dense; the top-25 view is a readable additional experiment.
+
+No notebook implementation, original reference notebook, Git remote, branch, or Git history was changed for this individual-submission documentation review. No files were staged, committed, or pushed.

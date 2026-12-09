@@ -6,12 +6,10 @@ This Python 3.12.10/Jupyter assignment demonstrates a text preprocessing pipelin
 
 The NLTK Brown Corpus is the relevant multi-genre English corpus used for the full-corpus Word2Vec and count-based GloVe experiments. The original short paragraph remains as a small tokenizer and Word2Vec demonstration.
 
-## Team members
+## Submission format
 
-- Team member 1: **[NEEDS STUDENT INPUT: full name and student ID]**
-- Team member 2: **[NEEDS STUDENT INPUT: full name and student ID]**
+This is an individual submission, approved by the professor. No team-member placeholders or team-contribution claims apply.
 
-The professor specifies teams of two. Replace these placeholders with the actual team members' names and IDs before submission. No names or IDs have been invented.
 
 ## Dataset
 
@@ -32,7 +30,7 @@ The Brown Corpus is a collection of American English texts spanning multiple gen
 
 - `EmbeddingClusteringVectorizationWorkshop.ipynb` - completed submission notebook with saved outputs.
 - `EmbeddingClusteringVectorizationWorkshop_Fall2025.ipynb` - original professor-provided reference; preserved with pre-existing workspace modifications.
-- `README.md` - project, dataset, setup, and team information.
+- `README.md` - project, dataset, setup, and professor-approved individual-submission information.
 - `FINAL_AUDIT.md` - comparison against the professor checklist.
 - `requirements.txt` - pinned Python dependencies.
 - `saveModelSkipGram.bin` - saved full-Brown Skip-gram model.
@@ -95,4 +93,4 @@ Running all cells prints short-sample and full-Brown Word2Vec results, matrix ch
 
 ## GitHub submission requirements
 
-The professor's checklist requires a **public** repository named exactly `EmbeddingClusteringVectorizationWorkshop`, with the submission notebook and README, plus team identification. The configured remote currently points to `koushikbalne97/EmbeddingClusteringVectorizationWorkshop_Fall2025`, which does not match the required repository name. Repository visibility was not verified. The repository/remote should be corrected only after review and approval; no GitHub settings were changed here.
+The professor's checklist requires a **public** repository named exactly `EmbeddingClusteringVectorizationWorkshop`, with the submission notebook and README. The configured `origin` remote points to `https://github.com/koushikbalne97/EmbeddingClusteringVectorizationWorkshop.git`, matching the required name. Public visibility was not independently verified. The professor approved this individual submission. No remote or repository settings were changed in this review.
