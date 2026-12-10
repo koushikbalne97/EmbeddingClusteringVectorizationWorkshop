@@ -12,3 +12,5 @@ glove.6B.zip
 # Local logs and downloaded Python installer
 debug.log
 python-3.12.10-amd64.exe
+
+saveModelSkipGram.bin*
