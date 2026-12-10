@@ -49,7 +49,9 @@ Brown was downloaded by the notebook setup into project-local `nltk_data/` (igno
 
 The expected repository URL is `https://github.com/koushikbalne97/EmbeddingClusteringVectorizationWorkshop.git`; the user reports that ChatGPT independently confirmed it is public. The project uses root-relative paths. The model and local Brown download are generated locally and ignored by Git; the notebook recreates the model and, if needed, the dataset. Three dendrogram PNG files remain tracked and notebook outputs embed the plotted figures.
 
-Fresh-clone test status: **pending**. A separate clone, fresh Python 3.12 virtual environment, dependency install, Brown download, and complete notebook execution must succeed before final publication. Record the result here after that check; do not imply success before evidence exists.
+Fresh-clone test: **PASS**. The published implementation commit `9046af03db2838c6d48e81147d9a1afb467e4c33` was cloned from `origin/main` into a new temporary directory (`Lab3FreshClone_9087547_20261210`). A separate Python 3.12.10 virtual environment was created; `requirements.txt` installed successfully and `pip check` reported no broken requirements. Brown downloaded into that clone's own project-local `nltk_data/`. All 9 code cells executed from the first cell to the last, with counts 1-9 and zero error outputs.
+
+The clone reproduced 55,820 usable Brown sentences, 980,770 alphabetic tokens, 13,344 x 100 Word2Vec vectors, 400 x 50 GloVe vectors, and the same `said` query top-five lists and cosine values shown above. The full-Brown model reloaded successfully and the model plus three figures were regenerated. The clone model file differed in serialized file size by 19 bytes from the original run; vocabulary, dimensions, representative similarities, and printed results matched. No files from the source workspace were used. Notebook execution changed only execution timestamp metadata in the clone's notebook; generated local corpus/model artifacts were ignored as documented.
 
 ## Remaining scope limits
 
